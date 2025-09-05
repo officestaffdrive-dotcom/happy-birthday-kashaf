@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Kashaf</title>
+  <style>
+    body {
+      text-align: center;
+      background: #fffaf0;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      font-size: 48px;
+      color: #ff1493;
+      margin-top: 50px;
+      display: none;
+    }
+    .countdown {
+      font-size: 60px;
+      color: #333;
+      margin-top: 200px;
+    }
+    .flowers {
+      display: none;
+      margin-top: 20px;
+      font-size: 40px;
+    }
+    .cake {
+      display: none;
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 60px;
+    }
+    .mouse {
+      display: none;
+      margin-top: 20px;
+      font-size: 40px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="countdown" id="countdown">3</div>
+  <h1 id="birthday">🎉 Happy Birthday Kashaf 🎉</h1>
+  
+  <div class="flowers" id="flowers">
+    🌸🌼🌺🌻🌹🌷
+  </div>
+
+  <div class="cake" id="cake">
+    🎂🕯️
+  </div>
+
+  <div class="mouse" id="mouse">
+    🐭 Surprise! 😂
+  </div>
+
+  <script>
+    let count = 3;
+    let countdownEl = document.getElementById("countdown");
+    let birthdayEl = document.getElementById("birthday");
+    let flowersEl = document.getElementById("flowers");
+    let cakeEl = document.getElementById("cake");
+    let mouseEl = document.getElementById("mouse");
+
+    let timer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdownEl.textContent = count;
+      } else {
+        clearInterval(timer);
+        countdownEl.style.display = "none";
+        birthdayEl.style.display = "block";
+
+        // Show flowers after 1s
+        setTimeout(() => {
+          flowersEl.style.display = "block";
+        }, 1000);
+
+        // Show cake after 2s
+        setTimeout(() => {
+          cakeEl.style.display = "block";
+        }, 2000);
+      }
+    }, 1000);
+
+    // Click on cake to show mouse
+    cakeEl.addEventListener("click", () => {
+      mouseEl.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
